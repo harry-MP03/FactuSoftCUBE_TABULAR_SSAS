@@ -1,0 +1,17 @@
+# Archivos de usuario de Visual Studio
+*.suo
+*.user
+*.sln.docstates
+
+# Carpetas de compilación y salida
+bin/
+obj/
+
+# Archivos de caché de datos y backup
+*.data
+*.abf
+*.asdatabase
+
+# Archivos de PyCharm/VSCode (por si acaso)
+.idea/
+.vscode/

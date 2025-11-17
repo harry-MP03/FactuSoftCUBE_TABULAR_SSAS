@@ -1,0 +1,394 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1700,
+  "model": {
+    "culture": "es-MX",
+    "dataSources": [
+      {
+        "type": "structured",
+        "name": "SQL/ ;Inv_ProyectDW",
+        "connectionDetails": {
+          "protocol": "tds",
+          "address": {
+            "server": "DESKTOP-E30OM28",
+            "database": "Inv_ProyectDW"
+          },
+          "authentication": null,
+          "query": null
+        },
+        "credential": {
+          "AuthenticationKind": "UsernamePassword",
+          "Username": "ssas_user1",
+          "EncryptConnection": false
+        }
+      }
+    ],
+    "tables": [
+      {
+        "name": "DIM_CLIENTE_DEST",
+        "columns": [
+          {
+            "name": "ClienteKey",
+            "dataType": "int64",
+            "sourceColumn": "ClienteKey"
+          },
+          {
+            "name": "Nombre",
+            "dataType": "string",
+            "sourceColumn": "Nombre"
+          },
+          {
+            "name": "Apellido",
+            "dataType": "string",
+            "sourceColumn": "Apellido"
+          },
+          {
+            "name": "Telefono",
+            "dataType": "string",
+            "sourceColumn": "Telefono"
+          },
+          {
+            "name": "Email",
+            "dataType": "string",
+            "sourceColumn": "Email"
+          },
+          {
+            "name": "Direccion",
+            "dataType": "string",
+            "sourceColumn": "Direccion"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/ ;Inv_ProyectDW\",",
+                "    dbo_DIM_CLIENTE_DEST = Source{[Schema=\"dbo\",Item=\"DIM_CLIENTE_DEST\"]}[Data]",
+                "in",
+                "    dbo_DIM_CLIENTE_DEST"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DIM_METODO_PAGO_DEST",
+        "columns": [
+          {
+            "name": "MetodoPagoKey",
+            "dataType": "int64",
+            "sourceColumn": "MetodoPagoKey"
+          },
+          {
+            "name": "NombreMetodoPago",
+            "dataType": "string",
+            "sourceColumn": "NombreMetodoPago"
+          },
+          {
+            "name": "DescripcionMetodo",
+            "dataType": "string",
+            "sourceColumn": "DescripcionMetodo"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/ ;Inv_ProyectDW\",",
+                "    dbo_DIM_METODO_PAGO_DEST = Source{[Schema=\"dbo\",Item=\"DIM_METODO_PAGO_DEST\"]}[Data]",
+                "in",
+                "    dbo_DIM_METODO_PAGO_DEST"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DIM_PRODUCTO_DEST",
+        "columns": [
+          {
+            "name": "ProductoKey",
+            "dataType": "int64",
+            "sourceColumn": "ProductoKey"
+          },
+          {
+            "name": "NombreProducto",
+            "dataType": "string",
+            "sourceColumn": "NombreProducto"
+          },
+          {
+            "name": "Descripcion",
+            "dataType": "string",
+            "sourceColumn": "Descripcion"
+          },
+          {
+            "name": "PrecioCosto",
+            "dataType": "double",
+            "sourceColumn": "PrecioCosto"
+          },
+          {
+            "name": "PrecioVenta",
+            "dataType": "double",
+            "sourceColumn": "PrecioVenta"
+          },
+          {
+            "name": "Categoria",
+            "dataType": "string",
+            "sourceColumn": "Categoria"
+          },
+          {
+            "name": "Proveedor",
+            "dataType": "string",
+            "sourceColumn": "Proveedor"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/ ;Inv_ProyectDW\",",
+                "    dbo_DIM_PRODUCTO_DEST = Source{[Schema=\"dbo\",Item=\"DIM_PRODUCTO_DEST\"]}[Data]",
+                "in",
+                "    dbo_DIM_PRODUCTO_DEST"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DIM_TIEMPO_DEST",
+        "columns": [
+          {
+            "name": "FechaKey",
+            "dataType": "int64",
+            "sourceColumn": "FechaKey"
+          },
+          {
+            "name": "Fecha",
+            "dataType": "dateTime",
+            "sourceColumn": "Fecha"
+          },
+          {
+            "name": "Anio",
+            "dataType": "int64",
+            "sourceColumn": "Anio"
+          },
+          {
+            "name": "Trimestre",
+            "dataType": "int64",
+            "sourceColumn": "Trimestre"
+          },
+          {
+            "name": "Mes",
+            "dataType": "int64",
+            "sourceColumn": "Mes"
+          },
+          {
+            "name": "NombreMes",
+            "dataType": "string",
+            "sourceColumn": "NombreMes"
+          },
+          {
+            "name": "Dia",
+            "dataType": "int64",
+            "sourceColumn": "Dia"
+          },
+          {
+            "name": "DiaSemana",
+            "dataType": "int64",
+            "sourceColumn": "DiaSemana"
+          },
+          {
+            "name": "NombreDiaSemana",
+            "dataType": "string",
+            "sourceColumn": "NombreDiaSemana"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/ ;Inv_ProyectDW\",",
+                "    dbo_DIM_TIEMPO_DEST = Source{[Schema=\"dbo\",Item=\"DIM_TIEMPO_DEST\"]}[Data]",
+                "in",
+                "    dbo_DIM_TIEMPO_DEST"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DIM_USUARIO_DEST",
+        "columns": [
+          {
+            "name": "UsuarioKey",
+            "dataType": "int64",
+            "sourceColumn": "UsuarioKey"
+          },
+          {
+            "name": "Username",
+            "dataType": "string",
+            "sourceColumn": "Username"
+          },
+          {
+            "name": "NombreCompleto",
+            "dataType": "string",
+            "sourceColumn": "NombreCompleto"
+          },
+          {
+            "name": "ApellidoCompleto",
+            "dataType": "string",
+            "sourceColumn": "ApellidoCompleto"
+          },
+          {
+            "name": "Email",
+            "dataType": "string",
+            "sourceColumn": "Email"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/ ;Inv_ProyectDW\",",
+                "    dbo_DIM_USUARIO_DEST = Source{[Schema=\"dbo\",Item=\"DIM_USUARIO_DEST\"]}[Data]",
+                "in",
+                "    dbo_DIM_USUARIO_DEST"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "FACT_VENTAS_DEST",
+        "columns": [
+          {
+            "name": "FechaKey",
+            "dataType": "int64",
+            "sourceColumn": "FechaKey"
+          },
+          {
+            "name": "ProductoKey",
+            "dataType": "int64",
+            "sourceColumn": "ProductoKey"
+          },
+          {
+            "name": "ClienteKey",
+            "dataType": "int64",
+            "sourceColumn": "ClienteKey"
+          },
+          {
+            "name": "MetodoPagoKey",
+            "dataType": "int64",
+            "sourceColumn": "MetodoPagoKey"
+          },
+          {
+            "name": "UsuarioKey",
+            "dataType": "int64",
+            "sourceColumn": "UsuarioKey"
+          },
+          {
+            "name": "CantidadVendida",
+            "dataType": "int64",
+            "sourceColumn": "CantidadVendida"
+          },
+          {
+            "name": "PrecioUnitario",
+            "dataType": "double",
+            "sourceColumn": "PrecioUnitario"
+          },
+          {
+            "name": "TotalLinea",
+            "dataType": "double",
+            "sourceColumn": "TotalLinea"
+          },
+          {
+            "name": "CostoTotalLinea",
+            "dataType": "double",
+            "sourceColumn": "CostoTotalLinea"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/ ;Inv_ProyectDW\",",
+                "    dbo_FACT_VENTAS_DEST = Source{[Schema=\"dbo\",Item=\"FACT_VENTAS_DEST\"]}[Data]",
+                "in",
+                "    dbo_FACT_VENTAS_DEST"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "c31328a9-6e93-4bfe-b690-fa4a43d0edd9",
+        "fromTable": "FACT_VENTAS_DEST",
+        "fromColumn": "ClienteKey",
+        "toTable": "DIM_CLIENTE_DEST",
+        "toColumn": "ClienteKey"
+      },
+      {
+        "name": "4752c29c-2991-418b-aefd-28b51dcab646",
+        "fromTable": "FACT_VENTAS_DEST",
+        "fromColumn": "MetodoPagoKey",
+        "toTable": "DIM_METODO_PAGO_DEST",
+        "toColumn": "MetodoPagoKey"
+      },
+      {
+        "name": "47697b57-77b4-4394-b97e-e54ce027aec5",
+        "fromTable": "FACT_VENTAS_DEST",
+        "fromColumn": "ProductoKey",
+        "toTable": "DIM_PRODUCTO_DEST",
+        "toColumn": "ProductoKey"
+      },
+      {
+        "name": "a6c24786-96b0-4f89-bd35-11f4c56d1782",
+        "fromTable": "FACT_VENTAS_DEST",
+        "fromColumn": "FechaKey",
+        "toTable": "DIM_TIEMPO_DEST",
+        "toColumn": "FechaKey"
+      },
+      {
+        "name": "83d09e3e-4f2a-4eb7-99e7-f129bdc23261",
+        "fromTable": "FACT_VENTAS_DEST",
+        "fromColumn": "UsuarioKey",
+        "toTable": "DIM_USUARIO_DEST",
+        "toColumn": "UsuarioKey"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "ClientCompatibilityLevel",
+        "value": "800"
+      }
+    ]
+  },
+  "id": "SemanticModel"
+}
